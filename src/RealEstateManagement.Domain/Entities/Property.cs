@@ -192,9 +192,10 @@ public class Property
             : deedDescription.Trim();
     }
 
-/// <summary>  XML Documentation
-/// Checks whether the property has the specified amenity.
-/// </summary>
+    /// <summary>
+    /// Checks whether the property has the specified amenity.
+    /// </summary>
+
     public bool HasAmenity(PropertyAmenities amenity)
     {
         return amenity != PropertyAmenities.None &&
