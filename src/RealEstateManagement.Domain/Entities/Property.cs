@@ -35,6 +35,7 @@ public class Property
     public DeedType? DeedType { get; private set; }
 
     public DeedStatus? DeedStatus { get; private set; }
+
     public string? DeedDescription { get; private set; }
 
     public Address? Address { get; private set; }
@@ -191,6 +192,9 @@ public class Property
             : deedDescription.Trim();
     }
 
+/// <summary>  XML Documentation
+/// Checks whether the property has the specified amenity.
+/// </summary>
     public bool HasAmenity(PropertyAmenities amenity)
     {
         return amenity != PropertyAmenities.None &&
