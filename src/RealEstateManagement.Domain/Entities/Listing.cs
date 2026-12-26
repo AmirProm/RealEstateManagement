@@ -1,4 +1,5 @@
 using System;
+using RealEstateManagement.Domain.ValueObjects;
 using RealEstateManagement.Domain.Enums;
 
 namespace RealEstateManagement.Domain.Entities;
@@ -24,10 +25,13 @@ public class Listing
 
     public decimal? MonthlyRent { get; private set; }
 
+    public ListingCode Code { get; private init; }
+
     public Listing(
         Guid propertyId,
         ListingType type,
         Guid createdById,
+        long listingNumber,
         decimal? salePrice,
         decimal? depositAmount,
         decimal? monthlyRent)
@@ -57,6 +61,7 @@ public class Listing
         Id = Guid.NewGuid();
         PropertyId = propertyId;
         Type = type;
+        Code = new ListingCode(type,listingNumber);
         CreatedAt = DateTimeOffset.UtcNow;
         CreatedById = createdById;
 
