@@ -26,7 +26,7 @@ public class Property
 
     public PropertyAmenities Amenities { get; private set; }
 
-    public ParkingType ParkingType { get; private set; }
+    public ParkingType? ParkingType { get; private set; }
 
     public FlooringType? FlooringType { get; private set; }
 
@@ -148,7 +148,7 @@ public class Property
         }
 
         Amenities = amenities;
-        ParkingType = ParkingType;
+        ParkingType = parkingType;
         FlooringType = flooringType;
 
         AdditionalAmenities =
