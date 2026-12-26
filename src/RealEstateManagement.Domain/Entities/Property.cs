@@ -31,6 +31,12 @@ public class Property
     public bool HasStorage { get; private set; }
 
     public bool HasBalcony { get; private set; }
+
+    public DeedType? DeedType { get; private set; }
+
+    public DeedStatus? DeedStatus { get; private set; }
+    public string? DeedDescription { get; private set; }
+
     public Address? Address { get; private set; }
 
     public Property(PropertyType type, decimal area)
@@ -130,5 +136,32 @@ public class Property
 
         Address = address;
     }
-        
+
+    public void UpdateDeedDetails(
+    DeedType? deedType,
+    DeedStatus? deedStatus,
+    string? deedDescription = null)
+    {
+        if (deedType.HasValue &&
+            !Enum.IsDefined(deedType.Value))
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(deedType));
+        }
+
+        if (deedStatus.HasValue &&
+            !Enum.IsDefined(deedStatus.Value))
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(deedStatus));
+        }
+
+        DeedType = deedType;
+        DeedStatus = deedStatus;
+
+        DeedDescription = string.IsNullOrWhiteSpace(deedDescription)
+            ? null
+            : deedDescription.Trim();
+    }
+
 }
