@@ -1,4 +1,5 @@
 using System;
+using RealEstateManagement.Domain.ValueObjects;
 using RealEstateManagement.Domain.Enums;
 
 namespace RealEstateManagement.Domain.Entities;
@@ -30,6 +31,7 @@ public class Property
     public bool HasStorage { get; private set; }
 
     public bool HasBalcony { get; private set; }
+    public Address? Address { get; private set; }
 
     public Property(PropertyType type, decimal area)
     {
@@ -121,4 +123,12 @@ public class Property
         HasStorage = hasStorage;
         HasBalcony = hasBalcony;
     }
+
+    public void UpdateAddress(Address address)
+    {
+        ArgumentNullException.ThrowIfNull(address);
+
+        Address = address;
+    }
+        
 }
