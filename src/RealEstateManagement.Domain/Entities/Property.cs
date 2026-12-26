@@ -24,13 +24,13 @@ public class Property
 
     public BuildingDirection? Direction { get; private set; }
 
-    public bool HasElevator { get; private set; }
+    public PropertyAmenities Amenities { get; private set; }
 
-    public bool HasParking { get; private set; }
+    public ParkingType ParkingType { get; private set; }
 
-    public bool HasStorage { get; private set; }
+    public FlooringType? FlooringType { get; private set; }
 
-    public bool HasBalcony { get; private set; }
+    public string? AdditionalAmenities { get; private set; }
 
     public DeedType? DeedType { get; private set; }
 
@@ -119,15 +119,42 @@ public class Property
     }
 
     public void UpdateAmenities(
-        bool hasElevator,
-        bool hasParking,
-        bool hasStorage,
-        bool hasBalcony)
+     PropertyAmenities amenities,
+     ParkingType? parkingType,
+     FlooringType? flooringType,
+     string? additionalAmenities = null)
     {
-        HasElevator = hasElevator;
-        HasParking = hasParking;
-        HasStorage = hasStorage;
-        HasBalcony = hasBalcony;
+        const PropertyAmenities validAmenities =
+            (PropertyAmenities)((1 << 22) - 1);
+
+        if ((amenities & ~validAmenities) != 0)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(amenities));
+        }
+
+        if (parkingType.HasValue &&
+            !Enum.IsDefined(parkingType.Value))
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(parkingType));
+        }
+
+        if (flooringType.HasValue &&
+            !Enum.IsDefined(flooringType.Value))
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(flooringType));
+        }
+
+        Amenities = amenities;
+        ParkingType = ParkingType;
+        FlooringType = flooringType;
+
+        AdditionalAmenities =
+            string.IsNullOrWhiteSpace(additionalAmenities)
+                ? null
+                : additionalAmenities.Trim();
     }
 
     public void UpdateAddress(Address address)
@@ -162,6 +189,12 @@ public class Property
         DeedDescription = string.IsNullOrWhiteSpace(deedDescription)
             ? null
             : deedDescription.Trim();
+    }
+
+    public bool HasAmenity(PropertyAmenities amenity)
+    {
+        return amenity != PropertyAmenities.None &&
+               Amenities.HasFlag(amenity);
     }
 
 }
