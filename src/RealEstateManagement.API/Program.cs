@@ -1,3 +1,6 @@
+using Microsoft.EntityFrameworkCore;
+using RealEstateManagement.Infrastructure.Persistence;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -5,6 +8,20 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+var connectionString = builder.Configuration
+    .GetConnectionString("RealEstate");
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+{
+    if (string.IsNullOrWhiteSpace(connectionString))
+    {
+        throw new InvalidOperationException(
+            "ConnectionStrings:RealEstate is missing.");
+    }
+
+    options.UseNpgsql(connectionString);
+});
 
 var app = builder.Build();
 
