@@ -1,5 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using RealEstateManagement.Infrastructure.Persistence;
+using RealEstateManagement.Application.Owners.Interfaces;
+using RealEstateManagement.Application.Owners.Services;
+using RealEstateManagement.Infrastructure.Persistence.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +25,10 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
     options.UseNpgsql(connectionString);
 });
+
+builder.Services.AddScoped<IOwnerRepository, OwnerRepository>();
+
+builder.Services.AddScoped<IOwnerService, OwnerService>();
 
 var app = builder.Build();
 
